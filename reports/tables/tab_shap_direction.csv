@@ -1,0 +1,9 @@
+feature,ridge,floresta,mesma_direcao
+bpm,1.0,0.15158630101802906,True
+danceability_%,1.0,0.7027522812427001,True
+valence_%,0.9999999999999998,0.024707630685235033,True
+energy_%,1.0,-0.540003426988026,False
+acousticness_%,-1.0,-0.381349862666681,True
+instrumentalness_%,-1.0,-0.3661533466153795,True
+liveness_%,-1.0,-0.24271537992598952,True
+speechiness_%,-1.0,-0.5674633030246157,True

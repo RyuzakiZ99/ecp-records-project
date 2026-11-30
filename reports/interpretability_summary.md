@@ -1,41 +1,40 @@
-# Síntese da interpretabilidade (Etapa 4, itens 1 a 3)
+# Síntese da interpretabilidade (Etapa 4: permutação e SHAP)
 
-Modelos: Ridge e árvore rasa no conjunto B, reproduzidos do notebook 03 (maior diferença de previsão = 3.6e-15); 952 músicas. Permutação nos folds de teste; SHAP dos modelos finais e dos modelos de fold.
+951 músicas, alvo ajustado pela idade, modelos A (musical) e A+F (musical + fama). Modelos de fold reproduzidos (maior diferença = 5.0e-11).
+EXPLORATÓRIO: ridge A, floresta A, ridge A+F, floresta A+F não passaram no critério de sinal da Etapa 3.
 
-## Regras da árvore
-- Árvore final: raiz `release_period = 2023`, 8 folhas, previsões entre 67 e 944 milhões de streams; 6 folhas dependem de algum atributo musical; IQR mediano de log1p(streams) dentro das folhas = 0.99 (amplitude entre folhas = 2.64).
-- Folds (musica): raiz mais comum `release_period = 2023` (93% das árvores); atributos musicais em pelo menos metade das árvores: danceability_%, valence_%; Spearman médio entre previsões de pares de árvores = 0.98.
-- Folds (artista): raiz mais comum `release_period = 2023` (87% das árvores); atributos musicais em pelo menos metade das árvores: danceability_%, valence_%, energy_%; Spearman médio entre previsões de pares de árvores = 0.96.
+## Desempenho de quem está sendo explicado (ganho de MAE sobre prever só pela idade)
+- ridge A: +0.7% (CV por música, p nulo 0.040); +0.1% (por artista, p nulo 0.005).
+- floresta A: +0.3% (CV por música, p nulo 0.015); -0.8% (por artista, p nulo 0.010).
+- ridge A+F: +1.0% (CV por música, p nulo 0.005); +0.0% (por artista, p nulo 0.005).
+- floresta A+F: +1.8% (CV por música, p nulo 0.005); +0.1% (por artista, p nulo 0.005).
 
-## Ridge B
-- Maior coeficiente musical: `danceability_%` = +0.089 por DP (≈+9.3% de streams), mesmo sinal em 100% dos folds; coeficientes de `release_period` entre -1.25 e +0.91.
-
-## Importância por permutação (folds de teste)
-- Razão = aumento do MAE ao permutar o grupo / ganho do modelo sobre o baseline. Acima de 1, com o grupo embaralhado o modelo erra mais que o baseline.
-- arvore B / musica: contexto +0.458 de MAE (1.8× o ganho); atributos musicais +0.016 (0.06×).
-- ridge B / musica: contexto +0.447 de MAE (1.7× o ganho); atributos musicais +0.006 (0.02×).
-- arvore B / artista: contexto +0.439 de MAE (1.7× o ganho); atributos musicais +0.014 (0.06×).
-- ridge B / artista: contexto +0.447 de MAE (1.7× o ganho); atributos musicais +0.007 (0.03×).
-- arvore C / musica: permutar `main_artist` aumenta o MAE em +0.009.
-- ridge C / musica: permutar `main_artist` aumenta o MAE em +0.030.
+## Permutação (conjunto A)
+- ridge/musica: `speechiness_%` +0.80%, `instrumentalness_%` +0.52%, `bpm` +0.39%.
+- floresta/musica: `speechiness_%` +1.21%, `danceability_%` +0.82%, `bpm` +0.71%.
+- ridge/artista: `speechiness_%` +0.72%, `instrumentalness_%` +0.41%, `danceability_%` +0.33%.
+- floresta/artista: `speechiness_%` +0.86%, `bpm` +0.81%, `valence_%` +0.57%.
+- Acima da faixa nula na CV por música: `speechiness_%` (floresta), `danceability_%` (floresta), `valence_%` (floresta), `instrumentalness_%` (floresta), `speechiness_%` (ridge), `instrumentalness_%` (ridge), `bpm` (ridge), `danceability_%` (ridge), `acousticness_%` (ridge).
+- Em A+F, embaralhar musicais / fama custa (% do MAE da constante): ridge/musica 1.7 / 0.4; floresta/musica 3.5 / 2.0; ridge/artista 0.7 / 0.0; floresta/artista 2.5 / 1.2.
 
 ## SHAP
-- Maior média de |SHAP| nos modelos finais: árvore `release_period`, ridge `release_period`.
-- Fração da atribuição vinda de atributos musicais: modelos finais árvore 17% e ridge 28%; nos folds, arvore/musica 13 ± 4%; ridge/musica 30 ± 3%; arvore/artista 15 ± 4%; ridge/artista 30 ± 3%.
-- Mover a previsão não é o mesmo que reduzir o erro: na ridge final, os atributos musicais respondem por 28% da atribuição SHAP, mas permutá-los aumenta o MAE em só 0.02× o ganho sobre o baseline (cenário música).
-- Spearman médio entre rankings de folds: arvore/musica 0.70; ridge/musica 0.78; arvore/artista 0.66; ridge/artista 0.79.
-- Concordância SHAP × permutação (Spearman): arvore/musica 0.61; ridge/musica 0.62; arvore/artista 0.63; ridge/artista 0.59; árvore × ridge: musica 0.17; artista 0.24.
-- Conferência na árvore final (200 músicas, 5 jogadores): maior diferença entre o Shapley exato (atributo como jogador único) e o TreeSHAP com dummies somadas = 0.017 em log1p; mesmo ranking global: True.
-
-## Evidência para as hipóteses do roadmap (parcial; a conclusão fica para a Etapa 5)
-- H1 (atributos musicais preveem melhor que a constante): ganho de MAE do conjunto A sobre o baseline = 0.8% (ridge) e -1.0% (árvore) no cenário música; no B, permutar os 10 atributos musicais aumenta o MAE em 0.006 (ridge) e 0.016 (árvore).
-- H2 (o período acrescenta informação): ganho do B = 28.7% (ridge) e 28.8% (árvore); permutar o contexto aumenta o MAE em 1.7× (ridge) e 1.8× (árvore) esse ganho.
-- H3 (a identidade do artista acrescenta informação): ganho do C − ganho do B = +1.1 p.p. (ridge) e -0.4 p.p. (árvore) no cenário música.
-- H4 (artistas não vistos): ganho do B no cenário artista = 28.6% (ridge) e 28.0% (árvore); fração musical do SHAP nos folds = 15% (árvore) e 30% (ridge).
+- Maiores médias de |SHAP| em A: ridge: `speechiness_%` 0.013, `danceability_%` 0.011, `acousticness_%` 0.008; floresta: `bpm` 0.052, `speechiness_%` 0.051, `danceability_%` 0.045.
+- Acima da faixa nula: `bpm` (floresta), `speechiness_%` (floresta), `danceability_%` (floresta), `instrumentalness_%` (floresta); total de |SHAP| contra o nulo: ridge p=0.29; floresta p=0.05.
+- Acima do nulo nos dois modelos e com a mesma direção: nenhum.
+- Fração da atribuição vinda da fama em A+F: ridge 24%; floresta 20%.
+- floresta A/artista: ranking entre folds 0.74; SHAP × permutação 0.75; Ridge × floresta 0.72.
+- floresta A+F/artista: ranking entre folds 0.77; SHAP × permutação 0.83; Ridge × floresta 0.71.
+- ridge A/artista: ranking entre folds 0.67; SHAP × permutação 0.78; Ridge × floresta 0.72.
+- ridge A+F/artista: ranking entre folds 0.60; SHAP × permutação 0.76; Ridge × floresta 0.71.
+- floresta A/musica: ranking entre folds 0.85; SHAP × permutação 0.73; Ridge × floresta 0.59.
+- floresta A+F/musica: ranking entre folds 0.83; SHAP × permutação 0.79; Ridge × floresta 0.62.
+- ridge A/musica: ranking entre folds 0.75; SHAP × permutação 0.81; Ridge × floresta 0.59.
+- ridge A+F/musica: ranking entre folds 0.76; SHAP × permutação 0.85; Ridge × floresta 0.62.
+- Interações da floresta A: 50% da atribuição fora da diagonal, contra 52%, 59%, 57% com música embaralhada.
+- Conferência: maior diferença entre Shapley exato e TreeSHAP com dummies somadas = 0.000 em log; maior erro de aditividade nos modelos finais = 3.4e-04.
 
 ## Limitações
-- Importâncias e SHAP descrevem os modelos, não causas. `release_period` mistura tempo de acúmulo de streams e a sobrevivência de músicas antigas numa lista de 2023.
-- O SHAP intervencional trata os atributos como independentes; na árvore, somar as dummies é uma aproximação (ver a conferência acima).
-- O cenário por artista agrupa por `main_artist` (componente gigante no grafo de colaborações): colaboradores podem estar no treino e no teste.
-- A amostra só tem músicas já populares (seleção pelo alvo).
-- Dados ainda não tratados no notebook 01: 1 música(s) com streams < 1 milhão (mínimo = 2762) e 91 com caractere de substituição (`ï¿½`) no nome, não detectados pela verificação de mojibake.
+- Explicações descrevem os modelos, não causas. Com ganho preditivo próximo de zero, rankings de atributos podem ser ruído.
+- A faixa nula usa 20 embaralhamentos; é uma referência aproximada. Não há correção para os 10 atributos: com faixa de 95%, é esperado algo acima dela por acaso.
+- Atributos correlacionados dividem a importância; o SHAP intervencional pode criar combinações irreais.
+- A fama é uma aproximação que já reflete a popularidade em 2023.
