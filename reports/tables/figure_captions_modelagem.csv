@@ -1,3 +1,6 @@
 figura,legenda
-fig_mae_folds.png,"5 folds x 3 repetições, n=952. Menor MAE médio: artista: ridge B (0.637); musica: ridge C (0.625)."
-fig_gain_baseline.png,"Ganho percentual de MAE sobre a mediana do treino (média dos folds). Valores perto de 0 ou negativos indicam pouco sinal preditivo, resultado válido."
+fig_mae_folds.png,"Alvo ajustado pela idade, n=951, 5x3 folds por cenário. Acima de zero = melhor que prever só pela idade. Maior ganho médio: artista: ridge A (+0.1%); musica: floresta A+F (+1.8%)."
+fig_hypothesis_tests.png,"Ganho de MAE no alvo ajustado, IC 95% por bootstrap de artista (n=951). Comparações com ganho positivo e p_holm < 0.05: 1 de 26."
+fig_null_test.png,"Cinza: ganho com o bloco embaralhado (200 vezes, repetição 0); vermelho: ganho observado. Conjunto A: arvore/artista p=0.119; floresta/artista p=0.010; ridge/artista p=0.005; arvore/musica p=0.204; floresta/musica p=0.015; ridge/musica p=0.040."
+fig_period_transfer.png,Conjunto A treinado sem o período e testado nele (IC 95% por artista). ICs inteiramente acima de zero: 3 de 15.
+fig_sensitivity.png,"Ganho de MAE (%) sobre a constante. Com algum ajuste do tempo, os ganhos ficam entre -1.9% e +3.7%; sem ajuste, entre -0.8% e +5.7% (parte é efeito do tempo)."

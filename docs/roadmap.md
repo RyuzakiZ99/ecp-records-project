@@ -21,17 +21,22 @@ Não basta apagar a idade. `streams` é acumulado, e músicas antigas tiveram ma
 
 ### Por que o desenho anterior foi revisto
 
-| Evidência (CV por música) | Resultado |
-| --- | --- |
-| Modelos do conjunto B (notebook 03) | MAE de 0,633 (árvore) e 0,634 (Ridge); na constante, 0,891 |
-| Só a média do período, sem atributo musical* | MAE de 0,630: o ganho de B vem do período |
-| Só a idade em dias, com curva suave* | MAE de 0,591: controla melhor o tempo que as cinco faixas |
-| Atributos musicais no alvo ajustado pela idade* | Ganho de MAE entre −1,8% e +0,3%, conforme o modelo |
-| Fama sem ajustar a idade* | Ganho de MAE de 3% a 4% com Ridge, árvore e floresta |
-| Fama com o alvo ajustado pela idade* | Ganho de MAE entre −0,4% e +0,4% |
-| Musical + fama com o alvo ajustado* | Ganho de MAE entre −1,3% e +1,0%; o melhor caso é a floresta, e cai para −0,1% na CV por artista |
+Resultados dos notebooks 02 e 03, sem "Que Vuelvas" (951 músicas). Ganho = redução de MAE sobre a constante, que no alvo ajustado equivale a prever só pela idade.
 
-\* Teste preliminar, feito fora do repositório. Deve ser reproduzido no notebook 03 antes de ser citado como resultado. Os testes com alvo ajustado e os de fama não incluem a música "Que Vuelvas" (ver seção 3).
+| Evidência | CV por música | CV por artista |
+| --- | --- | --- |
+| MAE da constante (alvo sem ajuste) | 0,881 | 0,881 |
+| MAE do conjunto B (A + período + quantidade de artistas) | 0,618–0,619 | 0,626 |
+| MAE só com a média do período | 0,620 | 0,622 |
+| MAE só com a idade em dias (curva suave) | 0,581 | 0,585 |
+| A no alvo ajustado (Ridge, árvore, floresta) | −0,7% a +0,7% | −1,2% a +0,1% |
+| F no alvo ajustado | −0,1% a +0,2% | −2,9% a −0,2% |
+| A+F no alvo ajustado | −0,4% a +1,8% | −1,9% a +0,1% |
+| A+F sem ajustar a idade (sensibilidade) | +2,9% a +5,7% | +1,4% a +4,5% |
+
+- O ganho de B vem do período: só a média do período já chega ao mesmo MAE.
+- Nenhum conjunto passou no critério de sinal da seção 5 (ver `reports/modeling_summary.md`). O melhor caso, a floresta A+F na CV por música, não se repete com artistas novos.
+- Sem o ajuste, a fama parece ajudar, mas boa parte disso é efeito da idade.
 
 ### Limites da pergunta
 
@@ -75,7 +80,7 @@ As explicações da Etapa 4 usam A e A+F. T, B e C aparecem só como referência
 
 - **Presença anterior:** número de músicas do artista na base lançadas **antes** da música analisada, em `log1p`. Excluir versões da mesma música e, em colaborações, usar o artista com maior contagem.
 - A contagem usa apenas nomes e datas. Não usar a média de streams do artista, que vazaria o alvo.
-- No teste preliminar, a contagem é zero em 40% das músicas e tem correlação de −0,44 com a idade. Por isso só deve ser avaliada com o alvo ajustado.
+- A contagem é zero em 39% das músicas e tem correlação de −0,45 com a idade (notebook 02). Por isso só deve ser avaliada com o alvo ajustado.
 - A presença na base já reflete popularidade em 2023. Tratar como aproximação, nunca como efeito causal da fama.
 
 ### Outras regras
@@ -86,7 +91,7 @@ Playlists e charts ficam fora dos modelos principais: podem refletir o próprio 
 
 ## 3. Etapa 1 — Auditar e preparar os dados
 
-Fonte local: [spotify-2023.csv](./dataset/spotify-2023.csv).
+Fonte local: [spotify-2023.csv](../dataset/spotify-2023.csv).
 
 ### Achados da inspeção inicial
 
@@ -99,8 +104,9 @@ Fonte local: [spotify-2023.csv](./dataset/spotify-2023.csv).
 | 50 valores vazios em `in_shazam_charts` | Tratar como ausentes, sem assumir que significam zero |
 | Contagens com separador de milhares, como `"2,445"` | Normalizar os separadores antes da conversão numérica |
 | Quatro pares repetidos de nome da música + artistas | Conferir versões e diferenças entre registros antes de deduplicar |
-| "Que Vuelvas" com 2.762 streams; a segunda menor música tem 1,37 milhão. O valor já está assim no CSV original, e a música consta em 763 playlists do Spotify | **Decisão pendente.** Proposta: aplicar a regra do valor inválido (corrigir com fonte verificável ou excluir da modelagem) e reportar a sensibilidade com e sem ela |
-| 91 registros com `ï¿½` nos nomes, alguns truncados, que a checagem atual não detecta | Ampliar a checagem e unificar as grafias de artista, porque elas definem os grupos por artista e a presença anterior |
+| "Que Vuelvas" com 2.762 streams; a segunda menor música tem 1,37 milhão. O valor já está assim no CSV original, e a música consta em 763 playlists do Spotify | **Decidido:** excluída da modelagem (`docs/decisions.md`); a sensibilidade com ela fica no notebook 03 |
+| "Jhoome Jo Pathaan" com 1,37 milhão de streams, cerca de 6,5 desvios-padrão abaixo do esperado para a idade | **Pendente:** mantida na modelagem; o notebook 03 mede a sensibilidade sem ela |
+| 105 registros com `ï¿½` (ou `ï¿`) nos nomes, alguns truncados | **Feito:** checagem ampliada; grafias de um mesmo artista unificadas quando a própria base confirma |
 
 ### Tarefas
 
@@ -216,15 +222,16 @@ A conclusão deve ser proporcional à evidência. Encontrar pouco sinal preditiv
 
 ## 8. Próximo marco de execução
 
-As Etapas 1 a 3 e parte da Etapa 4 já foram executadas com o desenho anterior. Nesta ordem:
+Os notebooks 01 a 04 foram refeitos com este desenho:
 
-1. **Notebook 01:** decidir "Que Vuelvas", corrigir as grafias de artista, calcular idade em dias e presença anterior, e registrar as decisões.
-2. **Notebook 02:** refazer as correlações com o alvo ajustado e explorar as combinações.
-3. **Notebook 03:** criar o alvo ajustado, reproduzir os testes preliminares da seção 1 e comparar baseline, Ridge, árvore e floresta em A, F e A+F.
-4. **Notebook 04:** refazer permutação e SHAP nos modelos A e A+F. As regras da árvore saem da Etapa 4; a árvore fica na comparação de modelos.
-5. Só então avançar para LIME, Anchors e contrafactuais.
+1. **Notebook 01:** "Que Vuelvas" excluída, grafias de artista unificadas, idade em dias e presença anterior calculadas; decisões em `docs/decisions.md`.
+2. **Notebook 02:** curva da idade escolhida, correlações e combinações no alvo ajustado.
+3. **Notebook 03:** comparação de modelos em A, F e A+F, teste nulo, critério de sinal, transferência entre períodos e sensibilidade.
+4. **Notebook 04:** permutação e SHAP nos modelos A e A+F, como análise exploratória, porque nenhum modelo passou no critério de sinal.
 
-As hipóteses foram renumeradas, então os resumos gerados em `reports/` ainda citam as antigas:
+Próximo passo: LIME, Anchors e contrafactuais, sobre os modelos finais de `reports/models/final_models_adjusted.joblib`.
+
+As hipóteses foram renumeradas em relação ao desenho anterior:
 
 | Hipótese antiga | Situação |
 | --- | --- |
