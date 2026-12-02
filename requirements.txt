@@ -11,3 +11,5 @@ jupyter==1.1.1
 pytest==8.3.3
 # Etapa 4 (interpretabilidade): TreeExplainer e LinearExplainer.
 shap==0.49.1
+# Etapa 4, parte 2: LIME (Anchors e contrafactuais são implementados no notebook 05).
+lime==0.2.0.1

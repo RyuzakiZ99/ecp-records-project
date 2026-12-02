@@ -222,14 +222,15 @@ A conclusão deve ser proporcional à evidência. Encontrar pouco sinal preditiv
 
 ## 8. Próximo marco de execução
 
-Os notebooks 01 a 04 foram refeitos com este desenho:
+Os notebooks 01 a 05 foram feitos com este desenho:
 
 1. **Notebook 01:** "Que Vuelvas" excluída, grafias de artista unificadas, idade em dias e presença anterior calculadas; decisões em `docs/decisions.md`.
 2. **Notebook 02:** curva da idade escolhida, correlações e combinações no alvo ajustado.
 3. **Notebook 03:** comparação de modelos em A, F e A+F, teste nulo, critério de sinal, transferência entre períodos e sensibilidade.
-4. **Notebook 04:** permutação e SHAP nos modelos A e A+F, como análise exploratória, porque nenhum modelo passou no critério de sinal.
+4. **Notebook 04 (parte 1 da Etapa 4):** permutação e SHAP nos modelos A e A+F, como análise exploratória, porque nenhum modelo passou no critério de sinal.
+5. **Notebook 05 (parte 2 da Etapa 4):** LIME, Anchors e contrafactuais/recourse nos mesmos modelos, com estabilidade entre sementes e folds, concordância Ridge × floresta e comparação com modelos de música embaralhada. LIME vem da biblioteca `lime`; Anchors e contrafactuais são implementados no notebook (ver `docs/decisions.md`).
 
-Próximo passo: LIME, Anchors e contrafactuais, sobre os modelos finais de `reports/models/final_models_adjusted.joblib`.
+Próximo passo: Etapa 5, responder à pergunta de pesquisa com as sínteses de `reports/` (`modeling_summary.md`, `interpretability_summary.md` e `interpretability_part2_summary.md`).
 
 As hipóteses foram renumeradas em relação ao desenho anterior:
 

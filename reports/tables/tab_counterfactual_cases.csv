@@ -1,0 +1,7 @@
+caso,musica,modelo,situacao,contrafactual_esparso,ganho_pct,perfil_real,mudancas_perfil_real
+mais acima do esperado,As It Was,ridge,já prevista acima,,,,
+mais acima do esperado,As It Was,floresta,já prevista acima,,,,
+mais abaixo do esperado,Jhoome Jo Pathaan,ridge,já prevista acima,,,,
+mais abaixo do esperado,Jhoome Jo Pathaan,floresta,prevista abaixo,bpm: 105 → 124; acousticness_%: 10 → 0,46.957485636826355,Without Me (Eminem),7.0
+mais próxima do esperado,pushin P (feat. Young Thug),ridge,prevista abaixo,bpm: 78 → 118; danceability_%: 77 → 89,2.4969964645742646,Fim de Semana no Rio (teto),8.0
+mais próxima do esperado,pushin P (feat. Young Thug),floresta,prevista abaixo,valence_%: 49 → 41; liveness_%: 13 → 10,8.838792943791512,THATS WHAT I WANT (Lil Nas X),7.0
