@@ -1,0 +1,201 @@
+cenario,tipo,modelo,conjunto,feature,n_cf,pct_usa,pct_sobe,objetivo
+artista,real,floresta,A,bpm,479,35.49060542797495,80.58823529411765,cruzar o corte
+artista,real,floresta,A,key,479,0.4175365344467641,,cruzar o corte
+artista,real,floresta,A,mode,479,0.0,,cruzar o corte
+artista,real,floresta,A,danceability_%,479,14.19624217118998,85.29411764705883,cruzar o corte
+artista,real,floresta,A,valence_%,479,13.987473903966597,47.76119402985074,cruzar o corte
+artista,real,floresta,A,energy_%,479,5.845511482254698,42.857142857142854,cruzar o corte
+artista,real,floresta,A,acousticness_%,479,11.482254697286013,12.727272727272727,cruzar o corte
+artista,real,floresta,A,instrumentalness_%,479,4.384133611691023,0.0,cruzar o corte
+artista,real,floresta,A,liveness_%,479,8.977035490605427,27.906976744186046,cruzar o corte
+artista,real,floresta,A,speechiness_%,479,15.866388308977035,21.052631578947366,cruzar o corte
+artista,real,floresta,A+F,bpm,462,35.93073593073593,85.54216867469879,cruzar o corte
+artista,real,floresta,A+F,key,462,0.21645021645021645,,cruzar o corte
+artista,real,floresta,A+F,mode,462,0.0,,cruzar o corte
+artista,real,floresta,A+F,danceability_%,462,14.285714285714286,87.87878787878788,cruzar o corte
+artista,real,floresta,A+F,valence_%,462,14.935064935064934,75.36231884057972,cruzar o corte
+artista,real,floresta,A+F,energy_%,462,4.761904761904762,36.36363636363637,cruzar o corte
+artista,real,floresta,A+F,acousticness_%,462,16.666666666666668,29.87012987012987,cruzar o corte
+artista,real,floresta,A+F,instrumentalness_%,462,4.329004329004329,0.0,cruzar o corte
+artista,real,floresta,A+F,liveness_%,462,13.41991341991342,24.193548387096776,cruzar o corte
+artista,real,floresta,A+F,speechiness_%,462,13.852813852813853,15.625,cruzar o corte
+artista,real,ridge,A,bpm,415,18.795180722891565,100.0,cruzar o corte
+artista,real,ridge,A,key,415,0.7228915662650602,,cruzar o corte
+artista,real,ridge,A,mode,415,0.0,,cruzar o corte
+artista,real,ridge,A,danceability_%,415,40.24096385542169,100.0,cruzar o corte
+artista,real,ridge,A,valence_%,415,0.963855421686747,75.0,cruzar o corte
+artista,real,ridge,A,energy_%,415,0.24096385542168675,100.0,cruzar o corte
+artista,real,ridge,A,acousticness_%,415,5.542168674698795,0.0,cruzar o corte
+artista,real,ridge,A,instrumentalness_%,415,7.469879518072289,0.0,cruzar o corte
+artista,real,ridge,A,liveness_%,415,0.4819277108433735,0.0,cruzar o corte
+artista,real,ridge,A,speechiness_%,415,41.44578313253012,0.0,cruzar o corte
+artista,real,ridge,A+F,bpm,482,26.556016597510375,100.0,cruzar o corte
+artista,real,ridge,A+F,key,482,0.0,,cruzar o corte
+artista,real,ridge,A+F,mode,482,0.0,,cruzar o corte
+artista,real,ridge,A+F,danceability_%,482,47.510373443983404,100.0,cruzar o corte
+artista,real,ridge,A+F,valence_%,482,0.4149377593360996,100.0,cruzar o corte
+artista,real,ridge,A+F,energy_%,482,0.4149377593360996,50.0,cruzar o corte
+artista,real,ridge,A+F,acousticness_%,482,8.921161825726141,0.0,cruzar o corte
+artista,real,ridge,A+F,instrumentalness_%,482,6.016597510373444,0.0,cruzar o corte
+artista,real,ridge,A+F,liveness_%,482,0.4149377593360996,0.0,cruzar o corte
+artista,real,ridge,A+F,speechiness_%,482,34.64730290456431,0.0,cruzar o corte
+musica,nulo,floresta,A,bpm,5001,16.036792641471706,42.394014962593516,cruzar o corte
+musica,nulo,floresta,A,key,5001,6.27874425114977,,cruzar o corte
+musica,nulo,floresta,A,mode,5001,0.4399120175964807,,cruzar o corte
+musica,nulo,floresta,A,danceability_%,5001,11.557688462307539,56.22837370242214,cruzar o corte
+musica,nulo,floresta,A,valence_%,5001,14.557088582283543,51.51098901098901,cruzar o corte
+musica,nulo,floresta,A,energy_%,5001,16.096780643871227,68.19875776397517,cruzar o corte
+musica,nulo,floresta,A,acousticness_%,5001,17.436512697460508,38.41743119266055,cruzar o corte
+musica,nulo,floresta,A,instrumentalness_%,5001,1.6396720655868826,24.390243902439025,cruzar o corte
+musica,nulo,floresta,A,liveness_%,5001,24.73505298940212,57.88197251414713,cruzar o corte
+musica,nulo,floresta,A,speechiness_%,5001,9.418116376724655,42.462845010615716,cruzar o corte
+musica,nulo,ridge,A,bpm,3574,20.005595970900952,45.59440559440559,cruzar o corte
+musica,nulo,ridge,A,key,3574,4.8964745383324,,cruzar o corte
+musica,nulo,ridge,A,mode,3574,4.336877448237269,,cruzar o corte
+musica,nulo,ridge,A,danceability_%,3574,7.358701734750979,79.08745247148289,cruzar o corte
+musica,nulo,ridge,A,valence_%,3574,8.925573587017347,71.78683385579937,cruzar o corte
+musica,nulo,ridge,A,energy_%,3574,20.17347509792949,89.875173370319,cruzar o corte
+musica,nulo,ridge,A,acousticness_%,3574,24.622271964185785,55.56818181818181,cruzar o corte
+musica,nulo,ridge,A,instrumentalness_%,3574,12.33911583659765,89.56916099773242,cruzar o corte
+musica,nulo,ridge,A,liveness_%,3574,21.684387241186347,85.93548387096774,cruzar o corte
+musica,nulo,ridge,A,speechiness_%,3574,13.178511471740347,68.57749469214437,cruzar o corte
+musica,real,floresta,A,bpm,488,30.942622950819672,83.44370860927152,cruzar o corte
+musica,real,floresta,A,key,488,0.20491803278688525,,cruzar o corte
+musica,real,floresta,A,mode,488,0.0,,cruzar o corte
+musica,real,floresta,A,danceability_%,488,16.39344262295082,87.5,cruzar o corte
+musica,real,floresta,A,valence_%,488,14.754098360655737,41.66666666666667,cruzar o corte
+musica,real,floresta,A,energy_%,488,7.377049180327869,16.666666666666664,cruzar o corte
+musica,real,floresta,A,acousticness_%,488,12.5,29.508196721311474,cruzar o corte
+musica,real,floresta,A,instrumentalness_%,488,5.737704918032787,0.0,cruzar o corte
+musica,real,floresta,A,liveness_%,488,10.655737704918034,15.384615384615385,cruzar o corte
+musica,real,floresta,A,speechiness_%,488,12.90983606557377,14.285714285714285,cruzar o corte
+musica,real,floresta,A+F,bpm,493,38.74239350912779,83.7696335078534,cruzar o corte
+musica,real,floresta,A+F,key,493,0.4056795131845842,,cruzar o corte
+musica,real,floresta,A+F,mode,493,0.2028397565922921,,cruzar o corte
+musica,real,floresta,A+F,danceability_%,493,17.038539553752535,86.90476190476191,cruzar o corte
+musica,real,floresta,A+F,valence_%,493,10.141987829614605,70.0,cruzar o corte
+musica,real,floresta,A+F,energy_%,493,6.085192697768763,20.0,cruzar o corte
+musica,real,floresta,A+F,acousticness_%,493,13.387423935091277,21.21212121212121,cruzar o corte
+musica,real,floresta,A+F,instrumentalness_%,493,5.882352941176471,0.0,cruzar o corte
+musica,real,floresta,A+F,liveness_%,493,9.939148073022313,18.367346938775512,cruzar o corte
+musica,real,floresta,A+F,speechiness_%,493,13.59026369168357,13.432835820895523,cruzar o corte
+musica,real,ridge,A,bpm,476,17.436974789915965,100.0,cruzar o corte
+musica,real,ridge,A,key,476,0.8403361344537815,,cruzar o corte
+musica,real,ridge,A,mode,476,0.6302521008403361,,cruzar o corte
+musica,real,ridge,A,danceability_%,476,44.747899159663866,100.0,cruzar o corte
+musica,real,ridge,A,valence_%,476,0.8403361344537815,100.0,cruzar o corte
+musica,real,ridge,A,energy_%,476,0.0,,cruzar o corte
+musica,real,ridge,A,acousticness_%,476,7.142857142857143,2.941176470588235,cruzar o corte
+musica,real,ridge,A,instrumentalness_%,476,6.722689075630252,0.0,cruzar o corte
+musica,real,ridge,A,liveness_%,476,3.1512605042016806,0.0,cruzar o corte
+musica,real,ridge,A,speechiness_%,476,37.60504201680672,0.0,cruzar o corte
+musica,real,ridge,A+F,bpm,456,17.763157894736842,100.0,cruzar o corte
+musica,real,ridge,A+F,key,456,1.0964912280701755,,cruzar o corte
+musica,real,ridge,A+F,mode,456,0.6578947368421053,,cruzar o corte
+musica,real,ridge,A+F,danceability_%,456,48.46491228070175,100.0,cruzar o corte
+musica,real,ridge,A+F,valence_%,456,0.43859649122807015,100.0,cruzar o corte
+musica,real,ridge,A+F,energy_%,456,0.21929824561403508,0.0,cruzar o corte
+musica,real,ridge,A+F,acousticness_%,456,9.210526315789474,2.380952380952381,cruzar o corte
+musica,real,ridge,A+F,instrumentalness_%,456,6.798245614035087,0.0,cruzar o corte
+musica,real,ridge,A+F,liveness_%,456,3.289473684210526,6.666666666666667,cruzar o corte
+musica,real,ridge,A+F,speechiness_%,456,32.89473684210526,0.0,cruzar o corte
+artista,real,floresta,A,bpm,951,58.88538380651946,89.10714285714286,ganho máximo
+artista,real,floresta,A,key,951,5.783385909568874,,ganho máximo
+artista,real,floresta,A,mode,951,2.8391167192429023,,ganho máximo
+artista,real,floresta,A,danceability_%,951,20.189274447949526,75.52083333333334,ganho máximo
+artista,real,floresta,A,valence_%,951,31.335436382754995,61.40939597315436,ganho máximo
+artista,real,floresta,A,energy_%,951,23.55415352260778,24.553571428571427,ganho máximo
+artista,real,floresta,A,acousticness_%,951,16.82439537329127,35.625,ganho máximo
+artista,real,floresta,A,instrumentalness_%,951,3.5751840168243953,0.0,ganho máximo
+artista,real,floresta,A,liveness_%,951,22.082018927444796,36.666666666666664,ganho máximo
+artista,real,floresta,A,speechiness_%,951,14.931650893796004,28.87323943661972,ganho máximo
+artista,real,floresta,A+F,bpm,951,57.413249211356465,86.44688644688645,ganho máximo
+artista,real,floresta,A+F,key,951,2.8391167192429023,,ganho máximo
+artista,real,floresta,A+F,mode,951,3.259726603575184,,ganho máximo
+artista,real,floresta,A+F,danceability_%,951,22.292323869610936,76.41509433962264,ganho máximo
+artista,real,floresta,A+F,valence_%,951,26.813880126182966,75.68627450980392,ganho máximo
+artista,real,floresta,A+F,energy_%,951,20.39957939011567,22.68041237113402,ganho máximo
+artista,real,floresta,A+F,acousticness_%,951,19.978969505783386,45.78947368421053,ganho máximo
+artista,real,floresta,A+F,instrumentalness_%,951,3.680336487907466,0.0,ganho máximo
+artista,real,floresta,A+F,liveness_%,951,31.966351209253418,32.23684210526316,ganho máximo
+artista,real,floresta,A+F,speechiness_%,951,11.35646687697161,14.814814814814813,ganho máximo
+artista,real,ridge,A,bpm,951,57.72870662460568,100.0,ganho máximo
+artista,real,ridge,A,key,951,2.5236593059936907,,ganho máximo
+artista,real,ridge,A,mode,951,0.6309148264984227,,ganho máximo
+artista,real,ridge,A,danceability_%,951,60.04206098843323,100.0,ganho máximo
+artista,real,ridge,A,valence_%,951,8.937960042060988,63.52941176470588,ganho máximo
+artista,real,ridge,A,energy_%,951,5.257623554153523,4.0,ganho máximo
+artista,real,ridge,A,acousticness_%,951,26.077812828601473,0.0,ganho máximo
+artista,real,ridge,A,instrumentalness_%,951,4.100946372239748,0.0,ganho máximo
+artista,real,ridge,A,liveness_%,951,4.942166140904312,0.0,ganho máximo
+artista,real,ridge,A,speechiness_%,951,29.758149316508938,0.0,ganho máximo
+artista,real,ridge,A+F,bpm,951,57.93901156677182,100.0,ganho máximo
+artista,real,ridge,A+F,key,951,1.0515247108307044,,ganho máximo
+artista,real,ridge,A+F,mode,951,0.2103049421661409,,ganho máximo
+artista,real,ridge,A+F,danceability_%,951,59.20084121976866,100.0,ganho máximo
+artista,real,ridge,A+F,valence_%,951,17.875920084121976,84.11764705882354,ganho máximo
+artista,real,ridge,A+F,energy_%,951,0.9463722397476341,66.66666666666666,ganho máximo
+artista,real,ridge,A+F,acousticness_%,951,26.603575184016826,0.0,ganho máximo
+artista,real,ridge,A+F,instrumentalness_%,951,4.100946372239748,0.0,ganho máximo
+artista,real,ridge,A+F,liveness_%,951,4.6267087276550996,0.0,ganho máximo
+artista,real,ridge,A+F,speechiness_%,951,27.444794952681388,0.0,ganho máximo
+musica,nulo,floresta,A,bpm,9510,33.52260778128286,40.11919698870766,ganho máximo
+musica,nulo,floresta,A,key,9510,13.512092534174553,,ganho máximo
+musica,nulo,floresta,A,mode,9510,2.4079915878023135,,ganho máximo
+musica,nulo,floresta,A,danceability_%,9510,22.628811777076763,47.95539033457249,ganho máximo
+musica,nulo,floresta,A,valence_%,9510,27.150368033648792,58.75290472501936,ganho máximo
+musica,nulo,floresta,A,energy_%,9510,26.298633017875922,73.17073170731707,ganho máximo
+musica,nulo,floresta,A,acousticness_%,9510,25.184016824395375,34.78079331941545,ganho máximo
+musica,nulo,floresta,A,instrumentalness_%,9510,2.0189274447949526,15.104166666666666,ganho máximo
+musica,nulo,floresta,A,liveness_%,9510,33.12302839116719,69.55555555555556,ganho máximo
+musica,nulo,floresta,A,speechiness_%,9510,14.132492113564668,50.967261904761905,ganho máximo
+musica,nulo,ridge,A,bpm,9510,31.104100946372238,33.130493576741046,ganho máximo
+musica,nulo,ridge,A,key,9510,6.288117770767613,,ganho máximo
+musica,nulo,ridge,A,mode,9510,6.309148264984227,,ganho máximo
+musica,nulo,ridge,A,danceability_%,9510,15.941114616193481,64.1160949868074,ganho máximo
+musica,nulo,ridge,A,valence_%,9510,19.695057833859096,56.54030966364122,ganho máximo
+musica,nulo,ridge,A,energy_%,9510,29.579390115667717,87.16672591539282,ganho máximo
+musica,nulo,ridge,A,acousticness_%,9510,26.05678233438486,44.06779661016949,ganho máximo
+musica,nulo,ridge,A,instrumentalness_%,9510,7.181913774973712,68.96046852122987,ganho máximo
+musica,nulo,ridge,A,liveness_%,9510,35.099894847528915,88.49610545236669,ganho máximo
+musica,nulo,ridge,A,speechiness_%,9510,22.744479495268138,74.20249653259361,ganho máximo
+musica,real,floresta,A,bpm,951,64.24815983175604,91.48936170212765,ganho máximo
+musica,real,floresta,A,key,951,3.680336487907466,,ganho máximo
+musica,real,floresta,A,mode,951,3.0494216614090432,,ganho máximo
+musica,real,floresta,A,danceability_%,951,23.44900105152471,79.82062780269058,ganho máximo
+musica,real,floresta,A,valence_%,951,22.502628811777075,63.55140186915887,ganho máximo
+musica,real,floresta,A,energy_%,951,15.667718191377498,19.463087248322147,ganho máximo
+musica,real,floresta,A,acousticness_%,951,18.08622502628812,49.41860465116279,ganho máximo
+musica,real,floresta,A,instrumentalness_%,951,4.6267087276550996,0.0,ganho máximo
+musica,real,floresta,A,liveness_%,951,32.28180862250263,43.97394136807817,ganho máximo
+musica,real,floresta,A,speechiness_%,951,12.407991587802313,11.016949152542372,ganho máximo
+musica,real,floresta,A+F,bpm,951,65.29968454258675,91.78743961352657,ganho máximo
+musica,real,floresta,A+F,key,951,3.0494216614090432,,ganho máximo
+musica,real,floresta,A+F,mode,951,2.3133543638275498,,ganho máximo
+musica,real,floresta,A+F,danceability_%,951,24.290220820189276,73.59307359307358,ganho máximo
+musica,real,floresta,A+F,valence_%,951,19.348054679284964,75.54347826086956,ganho máximo
+musica,real,floresta,A+F,energy_%,951,13.669821240799159,13.846153846153847,ganho máximo
+musica,real,floresta,A+F,acousticness_%,951,18.92744479495268,55.55555555555556,ganho máximo
+musica,real,floresta,A+F,instrumentalness_%,951,4.6267087276550996,0.0,ganho máximo
+musica,real,floresta,A+F,liveness_%,951,34.06940063091483,41.66666666666667,ganho máximo
+musica,real,floresta,A+F,speechiness_%,951,14.405888538380651,5.839416058394161,ganho máximo
+musica,real,ridge,A,bpm,951,63.19663512092534,100.0,ganho máximo
+musica,real,ridge,A,key,951,3.680336487907466,,ganho máximo
+musica,real,ridge,A,mode,951,2.5236593059936907,,ganho máximo
+musica,real,ridge,A,danceability_%,951,59.726603575184015,100.0,ganho máximo
+musica,real,ridge,A,valence_%,951,7.255520504731861,100.0,ganho máximo
+musica,real,ridge,A,energy_%,951,4.52155625657203,46.51162790697674,ganho máximo
+musica,real,ridge,A,acousticness_%,951,20.084121976866456,0.0,ganho máximo
+musica,real,ridge,A,instrumentalness_%,951,3.995793901156677,0.0,ganho máximo
+musica,real,ridge,A,liveness_%,951,8.622502628811777,7.317073170731707,ganho máximo
+musica,real,ridge,A,speechiness_%,951,26.393270241850683,0.0,ganho máximo
+musica,real,ridge,A+F,bpm,951,62.88117770767613,100.0,ganho máximo
+musica,real,ridge,A+F,key,951,3.995793901156677,,ganho máximo
+musica,real,ridge,A+F,mode,951,2.103049421661409,,ganho máximo
+musica,real,ridge,A+F,danceability_%,951,61.09358569926393,100.0,ganho máximo
+musica,real,ridge,A+F,valence_%,951,6.8349106203995795,100.0,ganho máximo
+musica,real,ridge,A+F,energy_%,951,5.888538380651945,44.642857142857146,ganho máximo
+musica,real,ridge,A+F,acousticness_%,951,20.084121976866456,0.5235602094240838,ganho máximo
+musica,real,ridge,A+F,instrumentalness_%,951,3.8906414300736065,0.0,ganho máximo
+musica,real,ridge,A+F,liveness_%,951,8.096740273396424,6.493506493506493,ganho máximo
+musica,real,ridge,A+F,speechiness_%,951,25.131440588853838,0.0,ganho máximo

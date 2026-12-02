@@ -1,0 +1,21 @@
+modelo,classe,padrao,musicas,precisao,cobertura,ganho_real
+ridge,abaixo,danceability_% ≤ Q1,43,0.9617674418604651,0.2614980289093298,0.12654115909929864
+ridge,abaixo,bpm ≤ Q1 + speechiness_% > Q3,40,0.9700625,0.07337998824261706,0.06574089105339107
+ridge,abaixo,acousticness_% > Q3 + danceability_% ≤ Q1,39,0.9812307692307692,0.08848335080093846,0.04603898654863171
+ridge,abaixo,bpm ≤ Q1 + danceability_% ≤ Q1,36,0.98325,0.07066604998040436,0.0715246092439075
+ridge,abaixo,acousticness_% > Q3 + speechiness_% > Q3,20,0.9733,0.04916505290822325,0.021336353704774744
+floresta,abaixo,bpm ≤ Q1 + danceability_% ≤ Q1,16,0.94909375,0.07490144546649145,0.006509462759462757
+ridge,acima,acousticness_% ≤ Q1 + danceability_% Q2–Q3 + speechiness_% ≤ Q1,15,0.8946666666666666,0.024007884362680684,0.12136266592406943
+ridge,acima,acousticness_% Q1–Q2 + danceability_% > Q3 + speechiness_% Q2–Q3,14,0.9404285714285715,0.027973679270449445,0.05125910013128059
+ridge,acima,acousticness_% Q1–Q2 + danceability_% > Q3 + speechiness_% Q1–Q2,13,0.9363461538461538,0.018706076066543596,-0.05938135938135937
+ridge,acima,bpm Q2–Q3 + danceability_% Q2–Q3 + speechiness_% ≤ Q1,11,0.891090909090909,0.022103251199315936,-0.10994708994708993
+ridge,acima,acousticness_% ≤ Q1 + bpm > Q3 + speechiness_% ≤ Q1,9,0.9511111111111111,0.019132643259484675,-0.35710263312602497
+floresta,abaixo,acousticness_% > Q3 + bpm ≤ Q1 + danceability_% ≤ Q1,9,0.9537222222222224,0.0262888934996273,0.17620904112132185
+floresta,abaixo,acousticness_% > Q3 + speechiness_% > Q3 + valence_% Q2–Q3,8,0.897375,0.01643137492219379,-0.17431773879142298
+floresta,abaixo,bpm ≤ Q1 + danceability_% ≤ Q1 + speechiness_% > Q3,7,0.9832142857142857,0.016901484987106398,0.12353502804630624
+floresta,acima,danceability_% > Q3 + liveness_% ≤ Q1 + speechiness_% Q1–Q2,7,0.9202142857142858,0.017082785808147174,-0.33786848072562353
+floresta,acima,bpm Q1–Q2 + danceability_% Q2–Q3 + energy_% Q1–Q2,6,0.7585000000000001,0.018177836180464303,0.07089947089947092
+floresta,acima,danceability_% Q2–Q3 + speechiness_% Q1–Q2 + valence_% > Q3,6,0.7889166666666667,0.017539537081863663,-0.11474519632414366
+floresta,acima,acousticness_% Q2–Q3 + danceability_% > Q3 + valence_% > Q3,6,0.7588333333333334,0.02563051847753418,-0.06027847396268451
+floresta,abaixo,bpm Q2–Q3 + danceability_% ≤ Q1 + liveness_% ≤ Q1,5,0.9056000000000001,0.012614980289093298,-0.12433862433862437
+floresta,acima,danceability_% > Q3 + liveness_% ≤ Q1 + speechiness_% ≤ Q1,5,0.9306000000000001,0.01314060446780552,-0.07936507936507933

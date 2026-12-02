@@ -232,8 +232,9 @@ Os notebooks 01 a 04 foram refeitos com este desenho:
 2. **Notebook 02:** curva da idade escolhida, correlações e combinações no alvo ajustado.
 3. **Notebook 03:** comparação de modelos em A, F e A+F, teste nulo, critério de sinal, transferência entre períodos e sensibilidade.
 4. **Notebook 04:** permutação e SHAP nos modelos A e A+F, como análise exploratória, porque nenhum modelo passou no critério de sinal.
+5. **Notebook 05:** contrafactuais e recourse, LIME e Anchors sobre os **modelos de fold** (cada música explicada pelo modelo em que ficou no teste), consistência dos atributos por período e sem os maiores artistas, e o relatório da Etapa 5 em `reports/final_report.md`. O modelo final de `reports/models/final_models_adjusted.joblib` memoriza parte do treino (notebook 04, seção 3.5) e fica só para as barras globais de SHAP.
 
-Próximo passo (notebook 05): LIME, Anchors e contrafactuais sobre os **modelos de fold**, cada música explicada pelo modelo em que ficou no teste (o notebook 04, seção 1, mostra como reconstruí-los). O modelo final de `reports/models/final_models_adjusted.joblib` memoriza parte do treino (notebook 04, seção 3.5) e fica só para as barras globais de SHAP.
+Próximo passo: revisar com o grupo o texto de `reports/final_report.md`, decidir as pendências de `docs/decisions.md` ("Em aberto") e atualizar os checkboxes das seções 3 a 5 deste roteiro.
 
 As hipóteses foram renumeradas em relação ao desenho anterior:
 
