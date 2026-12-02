@@ -164,7 +164,7 @@ Cuidados com a árvore: profundidade até 3, pelo menos 40 músicas por folha e 
 - [ ] Conferir que o alvo ajustado não guarda relação relevante com a idade no teste.
 - [ ] Impedir que registros duplicados da mesma música apareçam simultaneamente no treino e no teste.
 - [ ] Usar validação cruzada para medir o desempenho em músicas não usadas no ajuste, distinguindo esse cenário da generalização para novos artistas.
-- [ ] Fazer também avaliação por artista, tratando colaborações para evitar artistas compartilhados entre treino e teste; documentar a viabilidade e as limitações desse agrupamento.
+- [ ] Fazer também avaliação por artista, tratando colaborações para evitar artistas compartilhados entre treino e teste; documentar a viabilidade e as limitações desse agrupamento. Medir também o desempenho só nas músicas de teste sem nenhum artista no treino.
 - [ ] Definir explicitamente como o modelo trata artistas e categorias desconhecidos.
 - [ ] Se houver ajuste de hiperparâmetros, fazê-lo sem consultar os dados usados na avaliação final.
 - [ ] Comparar o ganho sobre o baseline e a variação de desempenho entre folds.
@@ -184,6 +184,8 @@ Métricas:
 
 Um conjunto tem sinal se superar o baseline nas duas formas de validação **e** o teste nulo. Se não tiver, os métodos da Etapa 4 ainda podem ser aplicados, mas como **análise exploratória do modelo**, com esse aviso em cada resultado. Não trocar de alvo, conjunto ou modelo até encontrar um que pareça significativo.
 
+Quem não passa é classificado para a Etapa 5, sem mudar o critério: **fraco** (teste nulo com p < 0,05 nas duas validações, mas o IC do ganho inclui zero), **instável** (p < 0,05 em só uma) ou **indistinguível do acaso** (em nenhuma). Ver notebook 03, seção 6.
+
 Nenhum ganho de F, A+F ou C deve ser chamado de “efeito causal da fama”. Também não se deve confundir generalização para novos artistas com generalização para outros anos.
 
 **Entregável:** tabela comparativa de desempenho, protocolo de validação e análise dos ganhos de cada grupo de variáveis.
@@ -198,6 +200,8 @@ Aplicar os métodos gradualmente, aos modelos A e A+F no alvo ajustado, com o de
 4. **Contrafactuais e recourse:** explorar alterações plausíveis que mudem a previsão de “abaixo” para “acima do esperado”, respeitando limites dos atributos e dependências entre características. Somente atributos musicais podem mudar; idade e fama ficam fixas.
 
 Em todos, verificar se o resultado se repete entre folds e entre a Ridge e a floresta, e compará-lo ao de um modelo treinado com os atributos musicais embaralhados.
+
+Explicações por música (beeswarm, dependência, casos individuais, LIME, Anchors e contrafactuais) usam o **modelo do fold em que a música ficou no teste**. O modelo ajustado com todas as músicas memoriza parte delas, e explicá-lo seria explicar essa memorização. Um atributo só é chamado de consistente se ficar acima do nulo da permutação na Ridge e na floresta, com a mesma direção.
 
 Nos contrafactuais, evitar combinações fora do suporte dos dados. Uma mudança na previsão não garante uma mudança real nos streams.
 
@@ -216,7 +220,7 @@ Organizar a conclusão em torno de:
 - O desempenho se mantém para artistas não vistos?
 - O que os métodos de interpretabilidade permitem explicar — e o que permanece incerto?
 
-A resposta à Q4 (“existe uma fórmula global para fazer música?”) deve separar três resultados possíveis: sinal musical consistente, sinal fraco ou instável, e nenhum sinal distinguível do acaso.
+A resposta à Q4 (“existe uma fórmula global para fazer música?”) deve separar três resultados possíveis: sinal musical consistente, sinal fraco ou instável, e nenhum sinal distinguível do acaso. A classificação de cada conjunto e modelo está em `reports/tables/signal_gate.csv` (coluna `nivel`). "Não passou no critério" não é o mesmo que "nenhum sinal".
 
 A conclusão deve ser proporcional à evidência. Encontrar pouco sinal preditivo também é um resultado válido. Não apresentar uma regra universal de sucesso nem uma relação causal que o desenho observacional não permite estabelecer.
 
@@ -229,7 +233,7 @@ Os notebooks 01 a 04 foram refeitos com este desenho:
 3. **Notebook 03:** comparação de modelos em A, F e A+F, teste nulo, critério de sinal, transferência entre períodos e sensibilidade.
 4. **Notebook 04:** permutação e SHAP nos modelos A e A+F, como análise exploratória, porque nenhum modelo passou no critério de sinal.
 
-Próximo passo: LIME, Anchors e contrafactuais, sobre os modelos finais de `reports/models/final_models_adjusted.joblib`.
+Próximo passo (notebook 05): LIME, Anchors e contrafactuais sobre os **modelos de fold**, cada música explicada pelo modelo em que ficou no teste (o notebook 04, seção 1, mostra como reconstruí-los). O modelo final de `reports/models/final_models_adjusted.joblib` memoriza parte do treino (notebook 04, seção 3.5) e fica só para as barras globais de SHAP.
 
 As hipóteses foram renumeradas em relação ao desenho anterior:
 

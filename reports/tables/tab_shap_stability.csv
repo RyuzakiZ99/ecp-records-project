@@ -1,9 +1,9 @@
 cenario,modelo,conjunto,ranking_entre_folds,shap_x_permutacao,mais_no_top3,ridge_x_floresta
-artista,floresta,A,0.7394516594516592,0.7454545454545454,"bpm 93%, danceability_% 73%, speechiness_% 53%",0.7212121212121211
-artista,floresta,A+F,0.7669663669663671,0.8321678321678322,"bpm 87%, log_prior_songs 80%, danceability_% 53%",0.7132867132867133
-artista,ridge,A,0.6669552669552669,0.7818181818181817,"speechiness_% 100%, danceability_% 87%, bpm 53%",0.7212121212121211
-artista,ridge,A+F,0.6021312021312022,0.7552447552447553,"speechiness_% 80%, danceability_% 73%, bpm 40%",0.7132867132867133
+artista,floresta,A,0.772121212121212,0.5151515151515151,"bpm 100%, danceability_% 80%, speechiness_% 67%",0.7333333333333332
+artista,floresta,A+F,0.7927405927405927,0.8041958041958043,"bpm 87%, log_prior_songs 87%, speechiness_% 47%",0.7692307692307694
+artista,ridge,A,0.8017893217893216,0.7575757575757575,"speechiness_% 100%, danceability_% 93%, acousticness_% 47%",0.7333333333333332
+artista,ridge,A+F,0.6896436896436896,0.7412587412587414,"danceability_% 80%, speechiness_% 80%, log_prior_songs 47%",0.7692307692307694
 musica,floresta,A,0.8454256854256854,0.7333333333333332,"danceability_% 100%, bpm 87%, speechiness_% 87%",0.5878787878787878
-musica,floresta,A+F,0.8293706293706294,0.7902097902097903,"log_prior_songs 87%, bpm 80%, danceability_% 67%",0.6153846153846154
-musica,ridge,A,0.7471861471861472,0.8060606060606059,"speechiness_% 100%, danceability_% 93%, bpm 67%",0.5878787878787878
-musica,ridge,A+F,0.7555777555777554,0.8461538461538463,"speechiness_% 100%, danceability_% 87%, bpm 33%",0.6153846153846154
+musica,floresta,A+F,0.8319680319680322,0.7902097902097903,"log_prior_songs 87%, bpm 80%, danceability_% 67%",0.6783216783216784
+musica,ridge,A,0.7455699855699854,0.8303030303030302,"speechiness_% 100%, danceability_% 93%, bpm 60%",0.5878787878787878
+musica,ridge,A+F,0.746919746919747,0.8391608391608393,"speechiness_% 100%, danceability_% 80%, bpm 33%",0.6783216783216784
