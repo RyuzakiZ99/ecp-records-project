@@ -192,16 +192,16 @@ Nenhum ganho de F, A+F ou C deve ser chamado de “efeito causal da fama”. Tam
 
 ## 6. Etapa 4 — Interpretabilidade
 
-Aplicar os métodos gradualmente, aos modelos A e A+F no alvo ajustado, com o desempenho da Etapa 3 informado ao lado de cada explicação:
+Aplicar os métodos a **um único modelo**, o escolhido no fim da Etapa 3 (notebook 03, seção 10): entre os modelos com atributos musicais (A ou A+F), o de melhor nível de sinal e, nele, o de maior ganho na pior das duas validações. Com os resultados atuais, é a **Ridge A+F**. O desempenho da Etapa 3 é informado ao lado de cada explicação. Combinações (H2) e fama (H3) são respondidas pelas comparações entre modelos da Etapa 3, não pela interpretação.
 
 1. **Importância por permutação:** medir, em dados de avaliação, quais atributos contribuem para a previsão. Permutar cada atributo musical e também os grupos inteiros (musicais × fama).
-2. **SHAP:** estudar explicações globais e exemplos individuais. Mostrar o ranking entre os atributos musicais, a dependência e as interações na floresta. Um valor φ multiplica por cerca de e^φ os streams esperados para a idade.
+2. **SHAP:** estudar explicações globais e exemplos individuais. Mostrar o ranking dos atributos, a dependência e a parte da atribuição que vem da fama. Um valor φ multiplica por cerca de e^φ os streams esperados para a idade.
 3. **LIME e Anchors:** como extensão, comparar explicações locais, estabilidade e cobertura. Anchors usa o alvo secundário, e a precisão de cada regra deve ser comparada com a proporção base da classe.
-4. **Contrafactuais e recourse:** explorar alterações plausíveis que mudem a previsão de “abaixo” para “acima do esperado”, respeitando limites dos atributos e dependências entre características. Somente atributos musicais podem mudar; idade e fama ficam fixas.
+4. **Contrafactuais e recourse:** explorar alterações plausíveis que mudem a previsão de “abaixo” para “acima do esperado”, respeitando limites dos atributos e dependências entre características. Somente atributos musicais podem mudar; idade e fama ficam fixas. LIME e Anchors explicam o modelo inteiro, com a fama.
 
-Em todos, verificar se o resultado se repete entre folds e entre a Ridge e a floresta, e compará-lo ao de um modelo treinado com os atributos musicais embaralhados.
+Em todos, verificar se o resultado se repete entre folds e entre as duas validações (por música e por artista), e compará-lo ao de um modelo treinado com os atributos musicais embaralhados (fama intacta).
 
-Explicações por música (beeswarm, dependência, casos individuais, LIME, Anchors e contrafactuais) usam o **modelo do fold em que a música ficou no teste**. O modelo ajustado com todas as músicas memoriza parte delas, e explicá-lo seria explicar essa memorização. Um atributo só é chamado de consistente se ficar acima do nulo da permutação na Ridge e na floresta, com a mesma direção.
+Explicações por música (beeswarm, dependência, casos individuais, LIME, Anchors e contrafactuais) usam o **modelo do fold em que a música ficou no teste**. O modelo ajustado com todas as músicas memoriza parte delas, e explicá-lo seria explicar essa memorização. Um atributo só é chamado de consistente se, nas duas validações, ficar acima do nulo da permutação e tiver a mesma direção em todos os modelos de fold, e essa direção for a mesma nas duas validações.
 
 Nos contrafactuais, evitar combinações fora do suporte dos dados. Uma mudança na previsão não garante uma mudança real nos streams.
 
@@ -226,13 +226,14 @@ A conclusão deve ser proporcional à evidência. Encontrar pouco sinal preditiv
 
 ## 8. Próximo marco de execução
 
-Os notebooks 01 a 04 foram refeitos com este desenho:
+Os notebooks 01 a 06 seguem este desenho:
 
-1. **Notebook 01:** "Que Vuelvas" excluída, grafias de artista unificadas, idade em dias e presença anterior calculadas; decisões em `docs/decisions.md`.
-2. **Notebook 02:** curva da idade escolhida, correlações e combinações no alvo ajustado.
-3. **Notebook 03:** comparação de modelos em A, F e A+F, teste nulo, critério de sinal, transferência entre períodos e sensibilidade.
-4. **Notebook 04:** permutação e SHAP nos modelos A e A+F, como análise exploratória, porque nenhum modelo passou no critério de sinal.
-5. **Notebook 05:** contrafactuais e recourse, LIME e Anchors sobre os **modelos de fold** (cada música explicada pelo modelo em que ficou no teste), consistência dos atributos por período e sem os maiores artistas, e o relatório da Etapa 5 em `reports/final_report.md`. O modelo final de `reports/models/final_models_adjusted.joblib` memoriza parte do treino (notebook 04, seção 3.5) e fica só para as barras globais de SHAP.
+1. **Notebook 01 (`01_preparacao_dos_dados`):** "Que Vuelvas" excluída, grafias de artista unificadas, idade em dias e presença anterior calculadas; decisões em `docs/decisions.md`.
+2. **Notebook 02 (`02_analise_exploratoria`):** curva da idade escolhida, correlações e combinações no alvo ajustado.
+3. **Notebook 03 (`03_modelagem_e_validacao`):** comparação de modelos em A, F e A+F, teste nulo, critério de sinal, transferência entre períodos, sensibilidade e o modelo escolhido para a Etapa 4 (seção 10, `reports/tables/chosen_models.csv`; hoje, Ridge A+F).
+4. **Notebook 04 (`04_interpretabilidade_global`):** permutação e SHAP no modelo escolhido, como análise exploratória, porque nenhum modelo passou no critério de sinal, e a consistência dos atributos por período e sem os maiores artistas.
+5. **Notebook 05 (`05_interpretabilidade_local`):** contrafactuais e recourse, LIME e Anchors do modelo escolhido, sobre os **modelos de fold** (cada música explicada pelo modelo em que ficou no teste). O modelo final de `reports/models/final_models_adjusted.joblib` memoriza parte do treino (notebook 04, seção 3.5) e fica só para as barras globais de SHAP.
+6. **Notebook 06 (`06_conclusao`):** resposta à pergunta de pesquisa (Etapa 5) em `reports/final_report.md`, montada só a partir das tabelas dos notebooks 03 a 05.
 
 Próximo passo: revisar com o grupo o texto de `reports/final_report.md`, decidir as pendências de `docs/decisions.md` ("Em aberto") e atualizar os checkboxes das seções 3 a 5 deste roteiro.
 

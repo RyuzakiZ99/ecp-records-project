@@ -1,4 +1,3 @@
-[NbConvertApp] Converting notebook 03_modelagem.ipynb to notebook
+[NbConvertApp] Converting notebook notebooks/03_modelagem_e_validacao.ipynb to notebook
 [IPKernelApp] WARNING | Kernel is running over TCP without encryption. All communication (including code and outputs) is sent in plain text and is susceptible to eavesdropping. Use IPC transport or launch with kernel manager-provisioned CurveZMQ keys to enable transport encryption.
-[NbConvertApp] Writing 697552 bytes to 03_modelagem.ipynb
-../.venv/bin/jupyter nbconvert --to notebook --execute --inplace    16274,17s user 8,95s system 1980% cpu 13:42,16 total
+[NbConvertApp] Writing 704716 bytes to notebooks/03_modelagem_e_validacao.ipynb

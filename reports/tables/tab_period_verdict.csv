@@ -1,7 +1,9 @@
 cenario,atributo,direcao,subconjuntos,mantem,nao_mantem,inverte,consistente_entre_periodos
-musica,danceability_%,+,6,3,"período pre-2000, período 2000-2017, sem os 10 maiores artistas",nenhum,False
-musica,instrumentalness_%,−,6,3,"período pre-2000, período 2022, período 2023",nenhum,False
+musica,bpm,+,6,3,"período pre-2000, período 2000-2017, período 2022",nenhum,False
+musica,danceability_%,+,6,5,período pre-2000,nenhum,False
+musica,instrumentalness_%,−,6,5,período 2022,nenhum,False
 musica,speechiness_%,−,6,3,"período pre-2000, período 2000-2017, período 2023",nenhum,False
-artista,danceability_%,+,6,4,"período pre-2000, período 2000-2017",nenhum,False
-artista,instrumentalness_%,−,6,4,"período 2022, período 2023",nenhum,False
-artista,speechiness_%,−,6,1,"período pre-2000, período 2000-2017, período 2022, período 2023, sem os 10 maiores artistas",nenhum,False
+artista,bpm,+,6,2,"período pre-2000, período 2000-2017, período 2022, sem os 10 maiores artistas",nenhum,False
+artista,danceability_%,+,6,5,período pre-2000,nenhum,False
+artista,instrumentalness_%,−,6,3,"período 2022, período 2023, sem os 10 maiores artistas",nenhum,False
+artista,speechiness_%,−,6,2,"período pre-2000, período 2000-2017, período 2023, sem os 10 maiores artistas",nenhum,False
