@@ -1,0 +1,11 @@
+classe,padrao,musicas,precisao,cobertura,ganho_real
+abaixo,acousticness_% > Q3 + danceability_% ≤ Q1,37,0.9675405405405405,0.08793550449266613,0.040536777378882644
+abaixo,danceability_% ≤ Q1 + log_prior_songs ≤ Q1,26,0.9818461538461538,0.10643889618922471,-0.21448921448921449
+abaixo,danceability_% ≤ Q1 + speechiness_% > Q3,17,0.9776176470588235,0.04297750637705805,0.08914990238519652
+acima,artist_count ≤ Q1 + danceability_% > Q3 + speechiness_% ≤ Q3,15,0.8961,0.08195403093805473,0.11284221950888619
+acima,artist_count ≤ Q1 + bpm > Q3 + speechiness_% ≤ Q1,12,0.8805833333333334,0.056554164649468615,-0.028012845666354428
+acima,danceability_% > Q3 + log_prior_songs > Q3 + speechiness_% ≤ Q2,11,0.9368636363636363,0.023178705933391597,0.23709083314346477
+acima,artist_count ≤ Q1 + danceability_% > Q2 + speechiness_% ≤ Q1,10,0.8727,0.06703541047098692,0.08040657198551934
+abaixo,artist_count > Q3 + speechiness_% > Q3,9,0.9723333333333333,0.03959087381177429,-0.044316037006095516
+acima,danceability_% > Q3 + log_prior_songs > Q3 + speechiness_% ≤ Q3,9,0.9283333333333333,0.03738425125450508,0.14862345798018317
+abaixo,acousticness_% > Q3 + speechiness_% > Q3,8,0.9821875,0.04862023653088042,-0.056878306878306875

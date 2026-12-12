@@ -1,9 +1,12 @@
 figura,legenda
-fig_target.png,n=952. Assimetria de streams = 2.00; de log1p(streams) = -1.18. A escala log reduz a assimetria e aproxima a normalidade; modelar em log.
-fig_features_dist.png,"n=952. Maior proporção de outliers (IQR) em speechiness_% (14.3%). Percentuais limitados a 0-100 tendem a assimetria; outliers são mantidos, não removidos."
-fig_spearman_target.png,"n=952, 458 clusters. Sinal após Holm (p<0.05): released_year, artist_count."
-fig_corr_matrix.png,n=952. Par mais correlacionado: energy_% x acousticness_% (|rho|=0.48).
-fig_scatter_grid.png,"n=952. Linha vermelha: média de log1p(streams) por decil do atributo (barras = ±1,96 EP, ingênuo, sem agrupar por artista). Procurar curvatura e efeito de released_year."
-fig_categorical.png,n=952. Kruskal-Wallis com permutação por linha + Holm: release_period com diferença (p_holm<0.05). p por linha é otimista (artistas repetem); ver o IC por cluster de mode abaixo.
-fig_artist_conc.png,"n=952 músicas, 458 artistas. Top 10 artistas cobrem 22.9% das linhas; top 50 cobrem 44.3%. Gini = 0.44."
-fig_robustness.png,"Spearman com log1p(streams) por cenário. n por cenário: todas: 952, periodo=pre-2000: 48, periodo=2000-2017: 125, periodo=2018-2021: 202, periodo=2022: 402, periodo=2023: 175, sem_top10_artistas: 734, sem_top20_artistas: 661."
+fig_target.png,n=951. Assimetria de streams = 2.00; de log1p(streams) = -0.15. A escala log reduz a assimetria e aproxima a normalidade; modelar em log.
+fig_age_adjust.png,n=951. A idade sozinha explica 51% da variância de log1p(streams) (na amostra). Spearman entre idade e alvo: +0.67 sem ajuste e +0.05 com ajuste.
+fig_features_dist.png,"n=951. Maior proporção de outliers (IQR) em speechiness_% (14.3%). Percentuais limitados a 0-100 tendem a assimetria; outliers são mantidos, não removidos."
+fig_spearman_target.png,"n=951, 455 artistas. Com o alvo ajustado, sinal após Holm (p<0.05): nenhum atributo. Trocam de sinal com o ajuste: danceability_%, valence_%, energy_%, artist_prior_songs."
+fig_corr_matrix.png,n=951. Par mais correlacionado: energy_% x acousticness_% (|rho|=0.48).
+fig_scatter_grid.png,"n=951. Linha vermelha: média do alvo ajustado por decil do atributo (barras = ±1,96 EP, ingênuo, sem agrupar por artista). Eixo vertical cortado nos quantis 2% e 98%. Procurar curvatura."
+fig_interactions.png,n=951. Média do alvo ajustado por tercil dos dois atributos (azul = abaixo do esperado). Interações com p_holm < 0.05 entre os 8 pares: nenhuma. Maior |interação|: acousticness_% x valence_% (-0.051).
+fig_categorical.png,"n=951, alvo ajustado. Kruskal-Wallis com permutação por linha + Holm: nenhuma variável categórica com diferença (p_holm<0.05). p por linha é otimista (artistas repetem); ver o IC por cluster de mode abaixo."
+fig_artist_conc.png,"n=951 músicas, 455 artistas. Top 10 artistas cobrem 22.9% das linhas; top 50 cobrem 44.6%. Gini = 0.45."
+fig_robustness.png,"Spearman com o alvo ajustado por cenário. n por cenário: todas: 951, periodo=pre-2000: 48, periodo=2000-2017: 125, periodo=2018-2021: 202, periodo=2022: 401, periodo=2023: 175, sem_top10_artistas: 733, sem_top20_artistas: 660."
+fig_fame.png,"n=951 (faixas: 0: 369, 1-2: 220, 3-5: 157, 6-10: 95, 11+: 110). Presença anterior x idade: rho = -0.45; x streams sem ajuste: -0.25; x alvo ajustado: +0.07 (IC -0.04 a +0.20)."

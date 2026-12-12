@@ -19,3 +19,7 @@ __pycache__/
 # IDE
 .vscode/
 .idea/
+# Apresentação (fica fora do repositório)
+apresentacao/
+*.ppt
+*.pptx

@@ -1,0 +1,61 @@
+modelo,conjunto,cenario,tipo,feature,n_cf,pct_usa,pct_sobe,objetivo
+ridge,A+F,artista,real,bpm,482,35.26970954356847,100.0,cruzar o corte
+ridge,A+F,artista,real,key,482,0.0,,cruzar o corte
+ridge,A+F,artista,real,mode,482,0.0,,cruzar o corte
+ridge,A+F,artista,real,danceability_%,482,51.2448132780083,100.0,cruzar o corte
+ridge,A+F,artista,real,valence_%,482,2.904564315352697,100.0,cruzar o corte
+ridge,A+F,artista,real,energy_%,482,0.4149377593360996,50.0,cruzar o corte
+ridge,A+F,artista,real,acousticness_%,482,9.95850622406639,0.0,cruzar o corte
+ridge,A+F,artista,real,instrumentalness_%,482,4.979253112033195,0.0,cruzar o corte
+ridge,A+F,artista,real,liveness_%,482,0.4149377593360996,0.0,cruzar o corte
+ridge,A+F,artista,real,speechiness_%,482,19.70954356846473,0.0,cruzar o corte
+ridge,A+F,musica,nulo,bpm,3694,22.252301028695182,29.1970802919708,cruzar o corte
+ridge,A+F,musica,nulo,key,3694,4.7374120194910665,,cruzar o corte
+ridge,A+F,musica,nulo,mode,3694,4.304277206280455,,cruzar o corte
+ridge,A+F,musica,nulo,danceability_%,3694,9.177043854899837,62.24188790560472,cruzar o corte
+ridge,A+F,musica,nulo,valence_%,3694,15.592853275582025,61.979166666666664,cruzar o corte
+ridge,A+F,musica,nulo,energy_%,3694,23.4163508391987,89.2485549132948,cruzar o corte
+ridge,A+F,musica,nulo,acousticness_%,3694,24.796968056307527,56.659388646288214,cruzar o corte
+ridge,A+F,musica,nulo,instrumentalness_%,3694,5.711965349214943,67.29857819905213,cruzar o corte
+ridge,A+F,musica,nulo,liveness_%,3694,19.7347049269085,87.79149519890261,cruzar o corte
+ridge,A+F,musica,nulo,speechiness_%,3694,9.258256632376828,74.85380116959064,cruzar o corte
+ridge,A+F,musica,real,bpm,456,26.096491228070175,100.0,cruzar o corte
+ridge,A+F,musica,real,key,456,0.21929824561403508,,cruzar o corte
+ridge,A+F,musica,real,mode,456,0.21929824561403508,,cruzar o corte
+ridge,A+F,musica,real,danceability_%,456,54.824561403508774,100.0,cruzar o corte
+ridge,A+F,musica,real,valence_%,456,0.8771929824561403,100.0,cruzar o corte
+ridge,A+F,musica,real,energy_%,456,0.6578947368421053,66.66666666666666,cruzar o corte
+ridge,A+F,musica,real,acousticness_%,456,12.280701754385966,0.0,cruzar o corte
+ridge,A+F,musica,real,instrumentalness_%,456,6.578947368421052,0.0,cruzar o corte
+ridge,A+F,musica,real,liveness_%,456,2.8508771929824563,7.6923076923076925,cruzar o corte
+ridge,A+F,musica,real,speechiness_%,456,16.228070175438596,0.0,cruzar o corte
+ridge,A+F,artista,real,bpm,951,57.93901156677182,100.0,ganho máximo
+ridge,A+F,artista,real,key,951,1.0515247108307044,,ganho máximo
+ridge,A+F,artista,real,mode,951,0.2103049421661409,,ganho máximo
+ridge,A+F,artista,real,danceability_%,951,59.20084121976866,100.0,ganho máximo
+ridge,A+F,artista,real,valence_%,951,17.875920084121976,84.11764705882354,ganho máximo
+ridge,A+F,artista,real,energy_%,951,0.9463722397476341,66.66666666666666,ganho máximo
+ridge,A+F,artista,real,acousticness_%,951,26.603575184016826,0.0,ganho máximo
+ridge,A+F,artista,real,instrumentalness_%,951,4.100946372239748,0.0,ganho máximo
+ridge,A+F,artista,real,liveness_%,951,4.6267087276550996,0.0,ganho máximo
+ridge,A+F,artista,real,speechiness_%,951,27.444794952681388,0.0,ganho máximo
+ridge,A+F,musica,nulo,bpm,9510,31.093585699263933,33.54751437267501,ganho máximo
+ridge,A+F,musica,nulo,key,9510,7.68664563617245,,ganho máximo
+ridge,A+F,musica,nulo,mode,9510,6.203995793901156,,ganho máximo
+ridge,A+F,musica,nulo,danceability_%,9510,15.615141955835963,63.030303030303024,ganho máximo
+ridge,A+F,musica,nulo,valence_%,9510,19.547844374342798,53.899946207638514,ganho máximo
+ridge,A+F,musica,nulo,energy_%,9510,29.07465825446898,87.19710669077759,ganho máximo
+ridge,A+F,musica,nulo,acousticness_%,9510,26.89800210304942,46.95074276778733,ganho máximo
+ridge,A+F,musica,nulo,instrumentalness_%,9510,7.024185068349106,68.26347305389223,ganho máximo
+ridge,A+F,musica,nulo,liveness_%,9510,34.43743427970557,88.12213740458014,ganho máximo
+ridge,A+F,musica,nulo,speechiness_%,9510,22.41850683491062,74.15572232645403,ganho máximo
+ridge,A+F,musica,real,bpm,951,62.88117770767613,100.0,ganho máximo
+ridge,A+F,musica,real,key,951,3.995793901156677,,ganho máximo
+ridge,A+F,musica,real,mode,951,2.103049421661409,,ganho máximo
+ridge,A+F,musica,real,danceability_%,951,61.09358569926393,100.0,ganho máximo
+ridge,A+F,musica,real,valence_%,951,6.8349106203995795,100.0,ganho máximo
+ridge,A+F,musica,real,energy_%,951,5.888538380651945,44.642857142857146,ganho máximo
+ridge,A+F,musica,real,acousticness_%,951,20.084121976866456,0.5235602094240838,ganho máximo
+ridge,A+F,musica,real,instrumentalness_%,951,3.8906414300736065,0.0,ganho máximo
+ridge,A+F,musica,real,liveness_%,951,8.096740273396424,6.493506493506493,ganho máximo
+ridge,A+F,musica,real,speechiness_%,951,25.131440588853838,0.0,ganho máximo
